@@ -20,11 +20,7 @@ mkdir -p 00_input_links 01_fastqc/pretrim 02_fastp/trimmed 03_bwamem2 \
   04_variant_calling_bcftools 04.5_retain_snps 05_filtering_bcftools \
   06_evaluation 07_final_report_2
 # Link each input folder to the existing provided files without moving them.
-ln -sfn "$PWD/reads" 00_input_links/reads
-ln -sfn "$PWD/ref" 00_input_links/ref
-ln -sfn "$PWD/check" 00_input_links/check
-# Confirm the inputs and reference genome are present.
-ls -l reads/ ref/ check/
+
 ```
 
 ## Step 1: Quality Control (FastQC + MultiQC)
@@ -40,9 +36,7 @@ fastqc -t 4 -o 01_fastqc/pretrim reads/*_R1.fastq.gz reads/*_R2.fastq.gz
 multiqc 01_fastqc/pretrim -n raw_multiqc_report.html -o 01_fastqc/
 # Count reads, bases, and mean length in each original FASTQ file.
 for f in reads/*.fastq.gz; do
-  echo -ne "$f\t"
-  zcat "$f" | awk 'NR%4==2{r++; b+=length($0)} END{printf "%d\t%d\t%.1f\n",r,b,b/r}'
-done | column -t
+multiqc .
 ```
 
 ### Results
