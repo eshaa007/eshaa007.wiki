@@ -90,10 +90,10 @@ done | column -t
 
 | Sample | Reads before (R1+R2) | Reads after (R1+R2) | Mean length before | Mean length after |
 | --- | ---: | ---: | ---: | ---: |
-| A | 1,609,300 | 1,609,300 | 150 bp | ≈149.99 bp |
-| B | 321,860 | 321,860 | 150 bp | ≈149.99 bp |
-| C | 1,609,300 | 1,577,258 | 150 bp | ≈125.85 bp |
-| D | 1,609,300 | 1,609,300 | 150 bp | ≈149.96 bp |
+| A | 1,609,300 | 1,609,300 | 150 bp | 149.99 bp |
+| B | 321,860 | 321,860 | 150 bp | 149.99 bp |
+| C | 1,609,300 | 1,577,258 | 150 bp | 125.85 bp |
+| D | 1,609,300 | 1,609,300 | 150 bp | 149.96 bp |
 
 *Post-trimming mean lengths are estimates derived from retained-base and read totals in the uploaded fastp MultiQC data; they are not direct measurements from the trimmed FASTQs. The last command above provides exact means if the instructor requires them.*
 
