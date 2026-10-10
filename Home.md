@@ -1,16 +1,11 @@
 # Lab Notebook Wiki — Template
+"
 
-**Instructions:** Copy each the template to your own github wiki. You are welcome to break into multiple pages if that makes it easier for you, just keep all the sections.
+Name: - Eshita Shahanaz
 
-**Every command must be copy-pasteable and complete.** Not `ran fastp on the samples`. The actual command, with the actual arguments, in a formatted code block.
+Server: - Isaac
 
-**Each command needs a comment.** What are you running and why? No need to be too long, but something like "Running FastQC to check the quality of the reads."
-
-Your Name: -
-
-Server: -
-
-Repository URL: -
+Repository URL: - https://github.com/eshaa007/eshaa007/wiki/Home/
 
 ## Setup
 
@@ -23,6 +18,7 @@ commands
 ## Step 1: Quality Control (FastQC + MultiQC)
 
 ### Commands
+
 
 Comments 
 
