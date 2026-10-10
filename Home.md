@@ -1,4 +1,4 @@
-# Lab Notebook Wiki — Test 2: SNP Calling and Evaluation
+# Test 2: SNP Calling and Evaluation
 
 **Your Name:** Eshita Shahanaz  
 **Server:** UTK ISAAC (SSH: `login.isaac.tennessee.edu`)  
