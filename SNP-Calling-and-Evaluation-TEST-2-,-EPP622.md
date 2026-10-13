@@ -332,8 +332,8 @@ The four examples below were selected from `06_evaluation/truth_v_raw/` for Samp
 
 **Model used:** GPT-5.6 Sol  
 **Date generated:** 2026-09-16  
-**Exact prompt:** “Write me a complete short-read SNP calling pipeline for a haploid fungal genome, starting from paired FASTQ and ending at a filtered VCF.”  
-**Original AI-generated output:** [`ESHITA_ai.md`](https://github.com/eshaa007/eshaa007/blob/main/ESHITA_ai.md) (this link will work after that file is uploaded to the GitHub repository).
+**Exact prompt:** “generate a complete short-read SNP calling pipeline for a haploid fungal genome, starting from paired FASTQ and ending at a filtered VCF.”  
+
 
 ### Three things it got right
 
