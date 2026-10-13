@@ -298,7 +298,7 @@ Each sample was evaluated against **5,000 truth SNPs** (2,954 heterozygous and 2
 
 **Brief interpretation:** Sample B had the lowest recall and F1 under all three conditions. Gentle filtering slightly improved F1 for Samples B and D, but not A or C. Stringent filtering removed every reported FP while increasing FN counts for all samples. These results show that higher stringency improves precision but can reduce sensitivity to real variants.
 
-## Assignment Analysis - Questions to answer
+## Assignment Analysis: Questions to answer
 
 ### How did samples differ from each other in read count versus in read quality? Why does each matter for SNP calling?
 
@@ -312,23 +312,23 @@ Filtering is useful when low-quality variants contribute false positives, but ex
 
 The four examples below were selected from `06_evaluation/truth_v_raw/` for Sample B. The viewer used the matching `sacCer3.fa` reference and `03_bwamem2/Sample_B.sorted.bam` alignment file. The observations describe the evidence visible in the screenshots and the genotypes/depths confirmed in the VCF; they do not claim a uniquely proven biological mechanism for each error.
 
-**False positive 1 — Sample B; `NC_001136.10:139214` (T→A).** The caller reported genotype 0/1, QUAL 3.4, and depth 6. JBrowse showed two A mismatches among the aligned reads. This site was classified as a false positive by the truth-set comparison. Its low variant quality and limited depth suggest uncertain variant support, although the exact read-level cause cannot be confirmed from the screenshot alone.
+**False positive 1: Sample B; `NC_001136.10:139214` (T→A).** The caller reported genotype 0/1, QUAL 3.4, and depth 6. JBrowse showed two A mismatches among the aligned reads. This site was classified as a false positive by the truth-set comparison. Its low variant quality and limited depth suggest uncertain variant support, although the exact read-level cause cannot be confirmed from the screenshot alone.
 
 ![Sample B false positive at 139214](https://raw.githubusercontent.com/eshaa007/eshaa007/main/test2_images/Sample_B_FP1_139214.png)
 
-**False positive 2 — Sample B; `NC_001136.10:1072495` (A→T).** The caller reported genotype 0/1, QUAL 4.2, and depth 1. The JBrowse view showed a single T mismatch at the selected site. Such limited coverage makes the heterozygous call unreliable and provides a plausible explanation for the false-positive result. This screenshot supports a low-depth interpretation rather than a definite claim about base quality.
+**False positive 2: Sample B; `NC_001136.10:1072495` (A→T).** The caller reported genotype 0/1, QUAL 4.2, and depth 1. The JBrowse view showed a single T mismatch at the selected site. Such limited coverage makes the heterozygous call unreliable and provides a plausible explanation for the false-positive result. This screenshot supports a low-depth interpretation rather than a definite claim about base quality.
 
 ![Sample B false positive at 1072495](https://raw.githubusercontent.com/eshaa007/eshaa007/main/test2_images/Sample_B_FP2_1072495.png)
 
-**False negative 1 — Sample B; `NC_001133.9:8027` (truth A/G).** The truth-set genotype was heterozygous (0/1), whereas Sample B was called 0/0. The VCF reported DP=3 and AD=3,0, so the genotype evidence contained three reference-supporting bases and no alternate G support. The JBrowse view of the target region did not show an obvious alternate-base call. This pattern is consistent with allelic dropout from low sequencing depth.
+**False negative 1: Sample B; `NC_001133.9:8027` (truth A/G).** The truth-set genotype was heterozygous (0/1), whereas Sample B was called 0/0. The VCF reported DP=3 and AD=3,0, so the genotype evidence contained three reference-supporting bases and no alternate G support. The JBrowse view of the target region did not show an obvious alternate-base call. This pattern is consistent with allelic dropout from low sequencing depth.
 
 ![Sample B false negative at 8027](https://raw.githubusercontent.com/eshaa007/eshaa007/main/test2_images/Sample_B_FN1_8027.png)
 
-**False negative 2 — Sample B; `NC_001133.9:23715` (truth A/G).** The truth was 0/1 but Sample B was called 0/0 with DP=2 and AD=2,0. Neither contributing base supported alternate G, making the true heterozygote difficult to detect. The mismatch appearing farther right in the broader JBrowse image is at a different site and should not be attributed to position 23715. The low depth is consistent with allelic dropout and the false-negative result.
+**False negative 2: Sample B; `NC_001133.9:23715` (truth A/G).** The truth was 0/1 but Sample B was called 0/0 with DP=2 and AD=2,0. Neither contributing base supported alternate G, making the true heterozygote difficult to detect. The mismatch appearing farther right in the broader JBrowse image is at a different site and should not be attributed to position 23715. The low depth is consistent with allelic dropout and the false-negative result.
 
 ![Sample B false negative at 23715](https://raw.githubusercontent.com/eshaa007/eshaa007/main/test2_images/Sample_B_FN2_23715.png)
 
-## AI Analysis - Pipeline Audit
+## AI Analysis: Pipeline Audit
 
 **Model used:** GPT-5.6 Sol  
 **Date generated:** 2026-09-16  
