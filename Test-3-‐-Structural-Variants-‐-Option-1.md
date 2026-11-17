@@ -2,7 +2,7 @@
 
 **Name:** Eshita Shahanaz  
 **Server:** UTK ISAAC, project UTK0505  
-**GitHub repository:** https://github.com/eshaa007/eshaa007  
+**GitHub repository:** https://github.com/eshaa007/eshaa007/wiki/Test-3-%E2%80%90-Structural-Variants-%E2%80%90-Option-1  
 **Test 3 directory:** `/lustre/isaac24/proj/UTK0505/eshahana/Test_3`  
 **Class directory:** `/lustre/isaac24/proj/UTK0505/eshahana/module_3`
 
