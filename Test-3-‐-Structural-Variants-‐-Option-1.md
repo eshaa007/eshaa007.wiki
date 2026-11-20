@@ -204,6 +204,65 @@ done
 
 **Interpretation:** Mapping against the complete reference resulted in **24,018 fewer chromosome 9 SV records**, a **79.81% reduction** relative to the chromosome 9-only workflow. The largest absolute reductions occurred in deletions and insertions. Reads from other chromosomes may have mapped to the restricted reference and contributed to additional calls. These are SV records, not individually validated variants. The 92 BND records are breakend calls, which are not directly comparable with a reference containing only chromosome 9. The class cuteSV script did not explicitly use Test 3's `--max_cluster_bias_DEL 1000` option, so differences in calling settings could also contribute.
 
+
+### SURVIVOR Statistics: Structural Variant Size Distribution
+
+I used SURVIVOR to summarize the structural variants (SVs) by size category and SV type. The tables below present the results for the chromosome 9-only analysis performed in class, the whole-genome analysis, and the chromosome 9 variants identified from whole-genome alignment.
+
+#### 1. Chromosome 9: Class Analysis
+
+**Statistics file:** `/lustre/isaac24/proj/UTK0505/eshahana/Test_3/04_comparison/chr09_class.survivor.stats.txt`
+
+| SV size | DEL | DUP | INV | INS | TRA | UNK |
+|---|---:|---:|---:|---:|---:|---:|
+| 0–50 bp | 3,892 | 0 | 3 | 3,836 | 0 | 0 |
+| 50–100 bp | 3,110 | 0 | 4 | 3,030 | 0 | 0 |
+| 100–1,000 bp | 5,529 | 104 | 57 | 4,115 | 0 | 0 |
+| 1,000–10,000 bp | 2,411 | 338 | 73 | 2,712 | 0 | 0 |
+| 10,000+ bp | 666 | 87 | 67 | 61 | 0 | 0 |
+| **Total** | **15,608** | **529** | **204** | **13,754** | **0** | **0** |
+
+**Total SVs: 30,095**
+
+#### 2. Whole-Genome Analysis
+
+**Statistics file:** `/lustre/isaac24/proj/UTK0505/eshahana/Test_3/04_comparison/wholegenome.survivor.stats.txt`
+
+| SV size | DEL | DUP | INV | INS | TRA | UNK |
+|---|---:|---:|---:|---:|---:|---:|
+| 0–50 bp | 14,827 | 0 | 0 | 12,820 | 2,335 | 0 |
+| 50–100 bp | 9,141 | 0 | 0 | 8,124 | 0 | 0 |
+| 100–1,000 bp | 9,531 | 3 | 103 | 8,421 | 0 | 0 |
+| 1,000–10,000 bp | 5,832 | 62 | 96 | 3,871 | 0 | 0 |
+| 10,000+ bp | 1,848 | 80 | 127 | 124 | 0 | 0 |
+| **Total** | **41,179** | **145** | **326** | **33,360** | **2,335** | **0** |
+
+**Total SVs summarized by SURVIVOR: 77,345**
+
+The original whole-genome cuteSV VCF contains 77,886 records according to direct bcftools counting. The SURVIVOR summary reports 77,345, so these are presented as the totals reported by their respective tools rather than assumed to be identical.
+
+#### 3. Chromosome 9: from Whole-Genome Analysis
+
+**Statistics file:** `/lustre/isaac24/proj/UTK0505/eshahana/Test_3/04_comparison/chr09_from_wholegenome.survivor.stats.txt`
+
+| SV size | DEL | DUP | INV | INS | TRA | UNK |
+|---|---:|---:|---:|---:|---:|---:|
+| 0–50 bp | 1,217 | 0 | 0 | 996 | 92 | 0 |
+| 50–100 bp | 706 | 0 | 0 | 614 | 0 | 0 |
+| 100–1,000 bp | 792 | 0 | 5 | 633 | 0 | 0 |
+| 1,000–10,000 bp | 512 | 4 | 7 | 307 | 0 | 0 |
+| 10,000+ bp | 165 | 6 | 9 | 12 | 0 | 0 |
+| **Total** | **3,392** | **10** | **21** | **2,562** | **92** | **0** |
+
+**Total SVs: 6,077**
+
+#### Summary
+
+The chromosome 9-only analysis produced 30,095 SV records, compared with 6,077 chromosome 9 records identified after whole-genome alignment. Both analyses were dominated by deletions and insertions, although the chromosome 9-only analysis contained substantially more records across most size categories. The whole-genome analysis also identified translocation-related records that could not be assessed in the same way using a chromosome 9-only reference.
+
+These results demonstrate that reference genome selection can substantially influence SV detection and interpretation.
+
+
 ## Step 6. Reflection
 
 The chromosome 9-only alignment mapped 89.62% of CherBrave3 reads, compared with 99.91% after whole-genome alignment. Its mismatch-based error rate was also higher (12.35% versus 4.92%). Both measurements warn that a restricted reference may leave reads unmapped or incorrectly position reads originating elsewhere. The class analysis yielded 30,095 chromosome 9 SV calls, whereas whole-genome mapping yielded only 6,077 chromosome 9 records: 15,608 versus 3,392 deletions, 13,754 versus 2,562 insertions, 529 versus 10 duplications, and 204 versus 21 inversions. The whole-genome chromosome 9 subset also included 92 breakend records. This difference suggests that reference choice influences SV discovery, although the cuteSV deletion-clustering settings also differed and individual calls were not validated. A partial reference might be necessary when only one chromosome or a targeted region has been assembled. In that situation, misleading alignments could produce false biological conclusions, so I would carefully inspect mapping evidence and avoid overinterpreting unsupported SV calls.
