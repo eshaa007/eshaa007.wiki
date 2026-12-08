@@ -93,8 +93,7 @@ The class instructions emphasize mapping identity (`-p`), segment length (`-s`),
 | SIM-R05 | 90 | 8,000 | 40,000 | 3,130,000 | 45,000 | 60,000 | 1 |
 | SIM-R06 | 90 | 5,000 | 15,000 | 2,980,000 | 61,100 | 84,000 | 1 |
 
-**Example interpretation (hypothetical):** In this illustrative dataset, increasing identity from 90% to 98% increases nodes and edges, suggesting that fewer divergent regions are merged. Shorter segments produce a more fragmented representation, whereas longer segments produce fewer graph elements. A less connected graph may reflect stricter alignment rather than an authentic loss of biological similarity. These are potential relationships to test, not trends established by the uploaded graph.
-run.
+
 
 ### Step 3. Execute the sweep using a SLURM job array
 
