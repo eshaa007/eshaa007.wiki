@@ -23,7 +23,6 @@ The uploaded final GFA graph contains four sequence paths:
 | `Chr08_12591000-14271000` | 1,680,001 bp |
 | `Chr17_26335000-27288000` | 953,001 bp |
 
-The path identifiers are read from the uploaded GFA. The displayed lengths are the lengths implied by the labeled genomic intervals (inclusive endpoints), **not** the sum of GFA node lengths along the paths. The original four source FASTA files and their full paths inside the class data directory were not uploaded; the command below checks those inputs when run on ISAAC.
 
 ### Step 1. Prepare and index a combined FASTA
 
