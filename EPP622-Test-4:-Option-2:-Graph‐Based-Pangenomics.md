@@ -72,7 +72,7 @@ echo "Prepared $WORK/00_input/pggb_input.fasta"
 
 The uploaded graph was generated from a file named `pggb_input_corrected.fasta`. The exact preparation command and original input path for that file are not available, so I cannot state that the newly concatenated input is identical without comparing their sequences and headers.
 
-### Step 2. Parameter sweep (six distinct planned tests)
+### Step 2. Parameter sweep 
 
 The class instructions emphasize mapping identity (`-p`), segment length (`-s`), and block length (`-l`). I chose six settings that vary one of these dimensions relative to the first configuration. The value of `-k` is held at 19. `-n 4`, 10 computational threads, and the `-S -m` flags remain constant.
 
@@ -307,7 +307,7 @@ The supplied report includes one initial **seqwish** graph and its refined **smo
 - The **smooth** processing stage has more nodes and edges but a shorter graph length than the **seqwish** stage. This is a change in graph representation, not a measured effect of changing `-p`, `-s`, or `-l`.
 - The supplied ODGI images are sufficient to report qualitative graph structure for the one available configuration. The trend across six parameter settings remains unknown until the six jobs are actually completed and their figures compared.
 
-### Six-run comparison table (fill from actual `run_summary.csv`)
+### Six-run comparison table 
 
 | Run | Graph length (bp) | Nodes | Edges | 1D/2D figure | Result |
 |---|---:|---:|---:|---|---|
@@ -339,7 +339,7 @@ for f in /lustre/isaac24/proj/UTK0505/test4_pangenome_data/*.fasta; do
 done
 ```
 
-### Three concrete graph-derived SV candidates (not Persephone-confirmed)
+### Three concrete graph-derived SV candidates 
 
 I inspected the uploaded GFA path traversals to find specific graph features suitable for follow-up in Persephone. **The coordinates below are cumulative graph-path offsets (0-based), not verified source-genome chromosomal positions or Persephone breakpoint coordinates.** The named source intervals provide the loci to compare.
 
@@ -353,7 +353,7 @@ This is **real graph evidence**, but it does **not fulfill the requirement to do
 
 **Practice description of how a completed Persephone result would be written (hypothetical):** “The pairwise alignment contains a reverse-oriented syntenic block bounded by collinear regions, consistent with an inversion candidate. The event requires breakpoint and assembly validation.” This is an example of wording, not a completed observation.
 
-## Part 4. Reflection (draft; more than one single-spaced page)
+## Part 4. Reflection
 
 A linear reference genome represents one ordered sequence at a time. This makes it useful for straightforward coordinate-based analysis, but it also encourages us to treat one genome arrangement as the standard and other arrangements as deviations. A pangenome graph offers a different description: shared sequence can be represented by common nodes, while alternative paths retain information about differences among the input genomes. For the ash sex-determination-region exercise, this is particularly relevant because similar functional regions occur in different chromosomal contexts. A graph may reveal shared sequence and complex path relationships that are awkward to communicate with one pairwise alignment.
 
@@ -365,31 +365,8 @@ The large loops and numerous crossing connections in the supplied ODGI figures a
 
 This exercise also relates to my interest in comparative microbial genomics. When many bacterial isolates or bacteriophages are compared with one reference, genes and rearrangements absent from that reference may be missed or difficult to describe. A pangenome could help identify both conserved backbone sequence and variable regions. It would not eliminate all reference bias, however: its contents still depend on which genomes are selected, their assembly accuracy, haplotype resolution and the graph-building settings. Using phased haplotypes is especially important when the question concerns how alternative alleles or rearrangements coexist within diploid individuals. Combining unphased primary assemblies may erase heterozygosity or create misleading paths. My main conclusion is that a pangenome is a more flexible representation, not an automatically objective or complete truth; parameter sensitivity, input provenance and independent biological evidence remain essential.
 
-## Output organization and provenance
 
-**Verified uploads in this package:** the smooth graph YAML, original MultiQC HTML, and eight original ODGI PNGs. A source GFA and OG were also supplied in the conversation, but the lightweight GitHub package does not duplicate large graph binaries.
 
-**Proposed ISAAC directory structure after executing the new scripts:**
-
-```text
-/lustre/isaac24/proj/UTK0505/eshahana/Test_4/
-├── 00_input/
-│   ├── pggb_input.fasta
-│   └── pggb_input.fasta.fai
-├── scripts/
-│   ├── 01_prepare_input.sh
-│   ├── 02_pggb_six_run_array.sbatch
-│   └── 03_collect_graph_stats.py
-├── results/
-│   ├── R01_baseline/
-│   ├── R02_p95/
-│   ├── R03_p98/
-│   ├── R04_s3000/
-│   ├── R05_s8000/
-│   └── R06_l15000/
-└── run_summary.csv
 ```
-
-*These are the intended destinations for new runs, not claims that the directories already contain completed graphs.*
 
 
