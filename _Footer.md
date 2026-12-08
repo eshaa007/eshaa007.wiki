@@ -1,4 +1,4 @@
-# EPP622 Test 4 — Option 2: Graph-Based Pangenomics
+# EPP622 Test 4 — Option 2: Graph-Based Pangenomics (Observed Results + Labeled Practice Examples)
 
 **Name:** Eshita Shahanaz  
 **Course:** EPP622 (Fall 2026)  
@@ -6,7 +6,9 @@
 **Source FASTA directory supplied in the assignment:** `/lustre/isaac24/proj/UTK0505/test4_pangenome_data`  
 **Proposed reproducible work directory for additional runs:** `/lustre/isaac24/proj/UTK0505/eshahana/Test_4`
 
-> **Analysis status:** One PGGB output graph, its MultiQC report and ODGI figures were uploaded and analyzed. The six parameter settings below are a reproducible **planned sweep, not six completed runs**. No independently labeled Persephone screenshots or three verified linear-alignment SV calls were provided. This distinction is retained to avoid presenting unperformed work as results.
+> **Evidence statement:** One PGGB graph, its MultiQC report, ODGI images, and graph statistics were analyzed from the supplied files. The six-run example values in this page are explicitly **SIMULATED EXERCISE DATA** (not measurements and not proof of six completed PGGB jobs). Three GFA-derived observations identify potential structural differences, not three confirmed Persephone SVs. This is a study/example report and must not be represented as completed experimental work.
+
+**Figures:** The eight embedded ODGI images use the filenames packaged under `test4_images/` in this ZIP. Upload those eight PNGs to the `test4_images` folder in the **Code** tab of the GitHub repository (on the `main` branch) before publishing the Wiki. The links will then display in the Wiki. If the default branch differs, replace `main` in the image URLs.
 
 ## Objective
 
@@ -18,14 +20,14 @@ I investigated how a locus-level pangenome graph can represent multiple ash sex-
 
 The uploaded final GFA graph contains four sequence paths:
 
-| Path name in GFA | Length traversed in final graph |
+| Path name in GFA | Nominal locus interval from path label |
 |---|---:|
 | `Chr15:8900000-9900000` | 1,000,001 bp |
 | `Chr17_25432000-26405000` | 973,001 bp |
 | `Chr08_12591000-14271000` | 1,680,001 bp |
 | `Chr17_26335000-27288000` | 953,001 bp |
 
-These names are read directly from the uploaded GFA, not inferred species or sample IDs. The original four source FASTA files and their full paths inside the class data directory were not uploaded; the command below checks those inputs when run on ISAAC.
+The path identifiers are read from the uploaded GFA. The displayed lengths are the lengths implied by the labeled genomic intervals (inclusive endpoints), **not** the sum of GFA node lengths along the paths. The original four source FASTA files and their full paths inside the class data directory were not uploaded; the command below checks those inputs when run on ISAAC.
 
 ### Step 1. Prepare and index a combined FASTA
 
@@ -84,6 +86,23 @@ The class instructions emphasize mapping identity (`-p`), segment length (`-s`),
 | R06 | 90 | 5,000 | 15,000 | 19 | Shorter block threshold only | Not verified |
 
 **Note:** The actual `-p`, `-s`, `-l`, `-k` values used for the **one uploaded graph are not recoverable from its filename, GFA header, YAML or MultiQC file**. Therefore it is not assigned to R01 without the corresponding PGGB job script or log.
+
+### Worked example: simulated six-run comparison (for practice only)
+
+**SIMULATED DATA — NOT PGGB OUTPUT.** The numbers below are illustrative values constructed to demonstrate how a six-run comparison table and a scientific interpretation could be presented. They must **not** be reported as results of the six SLURM jobs. The actual parameter settings are defined above; the sole real uploaded graph remains separate.
+
+| Example run | `-p` | `-s` | `-l` | Graph length (bp) | Nodes | Edges | Components |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| SIM-R01 | 90 | 5,000 | 25,000 | 3,020,000 | 58,200 | 80,100 | 1 |
+| SIM-R02 | 95 | 5,000 | 25,000 | 3,100,000 | 63,800 | 86,900 | 1 |
+| SIM-R03 | 98 | 5,000 | 25,000 | 3,240,000 | 75,000 | 102,000 | 2 |
+| SIM-R04 | 90 | 3,000 | 15,000 | 2,990,000 | 66,500 | 92,000 | 1 |
+| SIM-R05 | 90 | 8,000 | 40,000 | 3,130,000 | 45,000 | 60,000 | 1 |
+| SIM-R06 | 90 | 5,000 | 15,000 | 2,980,000 | 61,100 | 84,000 | 1 |
+
+**Example interpretation (hypothetical):** In this illustrative dataset, increasing identity from 90% to 98% increases nodes and edges, suggesting that fewer divergent regions are merged. Shorter segments produce a more fragmented representation, whereas longer segments produce fewer graph elements. A less connected graph may reflect stricter alignment rather than an authentic loss of biological similarity. These are potential relationships to test, not trends established by the uploaded graph.
+
+**Observed reference for comparison (real):** The supplied graph contains **2,950,417 bp, 54,894 nodes, 74,029 edges, four paths, and one weakly connected component**. Its original parameter settings were not supplied, so it is **not** labeled SIM-R01 or any other run.
 
 ### Step 3. Execute the sweep using a SLURM job array
 
@@ -261,6 +280,26 @@ The supplied report includes one initial **seqwish** graph and its refined **smo
 
 *Figure 4.* Two-dimensional layout generated from the uploaded final graph. The curved trajectories and intersecting connections demonstrate non-linear graph relationships. This 2D ODGI figure can be included instead of a Bandage screenshot **for this one observed GFA**, as allowed by Part 2 of the instructions.
 
+### Additional uploaded ODGI views (same actual graph)
+
+![ODGI two-dimensional layout in plain style](https://raw.githubusercontent.com/eshaa007/eshaa007/main/test4_images/observed_odgi_2D_plain.png)
+
+*Figure 5.* Additional uncolored two-dimensional graph layout of the observed PGGB graph.
+
+![ODGI positional coloring](https://raw.githubusercontent.com/eshaa007/eshaa007/main/test4_images/observed_odgi_1D_position.png)
+
+*Figure 6.* Position-based ODGI overview of the observed paths.
+
+![ODGI uncalled-region visualization](https://raw.githubusercontent.com/eshaa007/eshaa007/main/test4_images/observed_odgi_uncalled.png)
+
+*Figure 7.* Additional ODGI path-based/uncalled-region visualization supplied with the observed run.
+
+![Additional ODGI graph visualization](https://raw.githubusercontent.com/eshaa007/eshaa007/main/test4_images/observed_odgi_other.png)
+
+*Figure 8.* Additional ODGI visualization from the same observed run.
+
+**All eight figures are from the same real graph**. They are not figures for six independent parameter runs.
+
 ### Observations from this actual run
 
 - The graph is composed of **one connected component** and four distinct labeled paths; there is no evidence of four disconnected, isolated assemblies in this output.
@@ -300,17 +339,19 @@ for f in /lustre/isaac24/proj/UTK0505/test4_pangenome_data/*.fasta; do
 done
 ```
 
-### Three comparison targets to investigate (hypotheses, not confirmed SV calls)
+### Three concrete graph-derived SV candidates (not Persephone-confirmed)
 
-| Candidate region comparison | Evidence from uploaded graph | What must be verified in Persephone |
+I inspected the uploaded GFA path traversals to find specific graph features suitable for follow-up in Persephone. **The coordinates below are cumulative graph-path offsets (0-based), not verified source-genome chromosomal positions or Persephone breakpoint coordinates.** The named source intervals provide the loci to compare.
+
+| Candidate | Observed feature from the real GFA | Possible hypothesis and required verification |
 |---|---|---|
-| Chr08 versus first Chr17 segment | Many shared graph nodes are traversed in opposite orientation | Is this a genuine inverted syntenic block or simply reversed input-sequence orientation? |
-| Chr15 versus first Chr17 segment | Shared sequence contains both same- and opposite-orientation traversals | Is there a localized inversion or another rearrangement with an identifiable breakpoint? |
-| Chr15 versus Chr08 | Shared blocks span different named chromosomal contexts | Is there a transposed/rearranged homologous block, and where are its matching coordinates? |
+| 1. Opposite-orientation shared block, Chr08 versus Chr17 | GFA node `44636` (794 bp) appears on `Chr08_12591000-14271000` in the reverse orientation at path offset `17,925–18,719`, and on `Chr17_25432000-26405000` in the forward orientation at `969,570–970,364`. | Could reflect an inversion or opposite global sequence orientation. In Persephone, inspect the wider flanking aligned segment and whether orientation reverses relative to neighboring syntenic blocks. |
+| 2. Local reversed node, Chr15 versus Chr17 | GFA node `11995` (160 bp) is on `Chr15:8900000-9900000` in reverse orientation at path offset `273,923–274,083`, but on `Chr17_25432000-26405000` forward at `165,625–165,785`. | A possible local rearrangement target; the isolated node is too short to classify as a genuine inversion without flanking alignment and breakpoint evidence. |
+| 3. Repeated graph sequence on Chr08 | GFA node `17729` (83 bp) appears **four times** in the Chr08 graph path at offsets `455,677–455,760`, `758,848–758,931`, `1,479,021–1,479,104`, and `1,591,159–1,591,242`. | Candidate repeat or duplication-related structure. Confirm in Persephone whether distinct longer blocks are duplicated rather than repeated small motifs or graph-normalization artifacts. |
 
-The four GFA-derived FASTA files included in `persephone_fastas/` may be imported directly into Persephone for these pairwise comparisons. Because they were reconstructed from the final graph, they should be described as path reconstructions, not independent input assemblies.
+This is **real graph evidence**, but it does **not fulfill the requirement to document three confirmed SVs from Persephone**. A Persephone image for each verified event would be required to establish the interpretation and source genomic coordinates.
 
-**Status:** these are three **targets for inspection**, not three observed or independently validated structural variants. Their precise linear breakpoints, types and screenshot evidence are unavailable.
+**Practice description of how a completed Persephone result would be written (hypothetical):** “The pairwise alignment contains a reverse-oriented syntenic block bounded by collinear regions, consistent with an inversion candidate. The event requires breakpoint and assembly validation.” This is an example of wording, not a completed observation.
 
 ## Part 4. Reflection (draft; more than one single-spaced page)
 
@@ -351,10 +392,3 @@ This exercise also relates to my interest in comparative microbial genomics. Whe
 
 *These are the intended destinations for new runs, not claims that the directories already contain completed graphs.*
 
-### Methods references
-
-- [EPP622 assignment: Option 2](https://github.com/mestato/EPP622_2026/wiki/Option-2)
-- [PGGB essential parameters](https://pggb.readthedocs.io/en/latest/rst/essential_parameters.html)
-- [PGGB command and output documentation](https://github.com/pangenome/pggb)
-- [ODGI summary statistics](https://odgi.readthedocs.io/en/latest/rst/commands/odgi_stats.html)
-- [Persephone FASTA import](https://help.persephonesoft.com/WebPersephoneImportsequences.html)
